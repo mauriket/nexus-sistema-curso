@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Curso completo e gratuito da Nexus.sistema: lógica, HTML/CSS, JavaScript, Python, Java, Git, Claude Code, VS Code e Lovable, com aulas do YouTube em português.">
+<meta property="og:title" content="Curso Nexus.sistema">
+<meta property="og:description" content="Do zero aos sites e sistemas com IA. 10 módulos, 33 aulas e playlists grátis em português.">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Curso Nexus.sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: uma coluna de leitura; cada módulo é uma "estação" na trilha, com uma linha vertical ligando tudo */
+/* Identidade Nexus.sistema: preto profundo + azul elétrico da logo, com granulado. Tema escuro único, por escolha. */
+:root{
+  --bg:#05070d; --surface:#0b1222; --fg:#eef3ff; --muted:#93a3c6; --line:#1b2742;
+  --accent:#3d7ff2; --accent-hi:#7fb0ff; --accent-soft:#11234a; --ok:#3ddc97; --ok-soft:#0f2e24; --vid:#ffffff; --vid-soft:#1f2a44;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-block:8px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:44px;
+  background:linear-gradient(155deg,#2f6fe4 0%,#3d7ff2 30%,#0b1a3a 62%,#05070d 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--grain);mix-blend-mode:overlay;opacity:.55;pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:760px;margin:0 auto;display:grid;gap:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25)}
+.brand span{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.01em;color:#fff}
+.brand span b{color:#bcd5ff;font-weight:800}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d6e4ff}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6.5vw,3.4rem);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.02em;color:#fff}
+.lead{color:#d3defa;max-width:62ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.stats span{font-family:var(--mono);font-size:12px;color:#fff;background:rgba(5,7,13,.45);border:1px solid rgba(255,255,255,.2);padding:5px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+footer{margin-top:40px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+footer img{width:28px;height:28px;border-radius:8px}
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;margin-top:8px;margin-bottom:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--muted)}
+.prow strong{color:var(--fg);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-hi));transition:width .3s}
+.num{box-shadow:0 0 0 4px var(--bg),0 0 18px rgba(61,127,242,.35)}
+ul.items li:hover{background:#0f1830}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+.track{position:relative;display:grid;gap:34px;margin-top:28px}
+.track::before{content:"";position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:var(--line)}
+section.mod{position:relative;display:grid;grid-template-columns:36px 1fr;gap:16px}
+.num{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);color:var(--accent);
+  display:grid;place-items:center;font-family:var(--mono);font-size:13px;z-index:1}
+section.done .num{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.mod-body{min-width:0;display:grid;gap:10px}
+.mod h2{font-family:var(--display);font-weight:600;font-size:1.35rem;margin:4px 0 0;line-height:1.2;text-wrap:balance}
+.mod p.why{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
+ul.items{list-style:none;margin:4px 0 0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+ul.items li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+ul.items li:first-child{border-top:0}
+ul.items input{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.it{min-width:0}
+.it a{color:var(--fg);font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.it a:hover{color:var(--accent);text-decoration:underline}
+.it a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.it small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+li.checked .it a{color:var(--muted);text-decoration:line-through}
+.tag{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.tag.pl{background:var(--accent-soft);color:var(--accent)}
+.tag.vd{background:var(--vid-soft);color:var(--vid)}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:44px;font-size:14px;color:var(--muted)}
+.tip strong{color:var(--fg)}
+.tip ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+button.reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+button.reset:hover{color:var(--fg)}
+@media (max-width:480px){ul.items li{grid-template-columns:auto 1fr}.tag{grid-column:2;justify-self:start}}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand"><img src="logo.jpg" alt="Logo Nexus.sistema"><span>Nexus<b>.sistema</b></span></div>
+    <div class="eyebrow">Curso completo · grátis · 100% em português</div>
+    <h1>Do zero aos sites e sistemas com IA</h1>
+    <p class="lead">Uma trilha com as melhores playlists e aulas gratuitas do YouTube: lógica, HTML e CSS, JavaScript, Python, Java, Git e GitHub, e depois Claude Code, VS Code e Lovable para criar sites e sistemas de verdade. Siga na ordem e marque o que já assistiu.</p>
+    <div class="stats"><span>10 módulos</span><span>33 aulas e playlists</span><span>do básico ao avançado</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="progress" aria-live="polite">
+    <div class="prow"><span>Seu progresso</span><span><strong id="pcount">0 de 0</strong> concluídos <button class="reset" id="reset" type="button">Zerar</button></span></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="legend"><span><span class="tag pl">playlist</span> várias aulas em sequência</span><span><span class="tag vd">vídeo</span> aula única</span></div>
+  </div>
+
+  <div class="track" id="track"></div>
+
+  <div class="tip">
+    <strong>Como aproveitar melhor</strong>
+    <ul>
+      <li>Os módulos 1 a 5 são a base. Não precisa terminar tudo antes de ir para a IA, mas lógica, HTML/CSS e JavaScript ajudam muito a entender o que o Claude Code está fazendo.</li>
+      <li>Java e Python são opcionais para sites: Python é ótimo para automações e back-end; Java é muito usado em empresas e sistemas grandes.</li>
+      <li>Assista com o VS Code aberto e repita cada exemplo. Assistir sem praticar rende pouco.</li>
+      <li>Os links foram selecionados em nov/2026. Se algum vídeo sair do ar, procure o mesmo título no YouTube.</li>
+    </ul>
+  </div>
+  <footer><img src="logo.jpg" alt=""><span>Trilha montada por Nexus.sistema · todos os vídeos pertencem aos seus criadores no YouTube</span></footer>
+</div>
+
+<script>
+const P = id => "https://www.youtube.com/playlist?list=" + id;
+const V = id => "https://www.youtube.com/watch?v=" + id;
+const MODS = [
+  {t:"Lógica de programação", why:"Antes de qualquer linguagem: como pensar em passos, variáveis, condições e repetições.", items:[
+    {k:"pl", n:"Curso de Algoritmos e Lógica de Programação", s:"Curso em Vídeo · Gustavo Guanabara", u:P("PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV")}
+  ]},
+  {t:"Sites com HTML5 e CSS3", why:"A estrutura e o visual de qualquer site. É o que o Claude Code e o Lovable geram por baixo dos panos.", items:[
+    {k:"pl", n:"Curso de HTML5 e CSS3 Completo", s:"Curso em Vídeo · comece por aqui", u:P("PLHz_AreHm4dlAnJ_jJtV29RFxnPHDuk9o")},
+    {k:"pl", n:"HTML5 e CSS3 · Módulo 2 de 5: design e estilos", s:"Curso em Vídeo", u:P("PLHz_AreHm4dlUpEXkY1AyVLQGcpSgVF8s")},
+    {k:"pl", n:"HTML5 e CSS3 · Módulo 5 de 5: Flexbox e Grid", s:"Curso em Vídeo · layouts modernos", u:P("PLHz_AreHm4dn1bAtIJWFrugl5z2Ej_52d")}
+  ]},
+  {t:"JavaScript", why:"A linguagem que deixa o site interativo, e a mais usada na web.", items:[
+    {k:"pl", n:"Curso de JavaScript e ECMAScript para Iniciantes", s:"Curso em Vídeo + Google", u:P("PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1")},
+    {k:"pl", n:"Curso Completo de JavaScript (20 aulas)", s:"Fundamentos do zero absoluto", u:P("PL2Fdisxwzt_dpxlW0pWrVqBc04GUQfXm3")},
+    {k:"pl", n:"JavaScript: Algoritmos e Estruturas de Dados (6h)", s:"Para depois do básico", u:P("PLpfKv2Mn_c-HTFozSx8iplzzBlQJnPs2j")}
+  ]},
+  {t:"Python", why:"Fácil de ler e muito usado em automação, dados, IA e back-end.", items:[
+    {k:"pl", n:"Python 3 · Mundo 1: Fundamentos", s:"Curso em Vídeo", u:P("PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6")},
+    {k:"pl", n:"Python 3 · Mundo 2: Estruturas de controle", s:"Curso em Vídeo", u:P("PLHz_AreHm4dk_nZHmxxf_J0WRAqy5Czye")},
+    {k:"pl", n:"Python 3 · Mundo 3: Estruturas compostas e funções", s:"Curso em Vídeo", u:P("PLHz_AreHm4dksnH2jVTIVNviIMBVYyFnH")},
+    {k:"pl", n:"Exercícios de Python 3 (mais de 100)", s:"Curso em Vídeo · faça junto com os Mundos", u:P("PLHz_AreHm4dm6wYOIW20Nyg12TAjmMGT-")}
+  ]},
+  {t:"Java", why:"Linguagem forte em empresas, bancos, Android e sistemas grandes.", items:[
+    {k:"vd", n:"Curso Completo de Java do Zero ao Avançado", s:"Vídeo único de ~2h50 · bom para começar", u:V("mxDMTtCEPAY")},
+    {k:"pl", n:"Curso de Java para Iniciantes", s:"Do zero, com certificado", u:P("PLW-5VfOZxhlJLGmlfDo8ehZwowuK-PJ0t")},
+    {k:"pl", n:"Curso de POO Java (Orientação a Objetos)", s:"Curso em Vídeo · classes, objetos, herança", u:P("PLHz_AreHm4dkqe2aR0tQK74m8SFe-aGsY")},
+    {k:"pl", n:"Maratona Java: o maior curso Java em português", s:"DevDojo · para quem quer ir fundo", u:P("PL62G310vn6nHrMr1tFLNOYP_c73m6nAzL")}
+  ]},
+  {t:"Git, GitHub e VS Code", why:"Guardar o código na nuvem, versionar e publicar. O Claude Code usa isso o tempo todo.", items:[
+    {k:"pl", n:"Git e GitHub · Curso", s:"Do iniciante ao intermediário", u:P("PLqdwHeoSjEN9agzBYxXytf0guto3jIOxS")},
+    {k:"pl", n:"Git e GitHub para iniciantes", s:"Playlist atualizada", u:P("PLvBI9y9HTA1q4cXgdMC0iPlw9BlJ9fxcf")},
+    {k:"vd", n:"Como usar o GitHub no VS Code", s:"Instalar, configurar e publicar", u:V("NI50sl_EPVg")}
+  ]},
+  {t:"Claude Code + VS Code", why:"Instalar o Claude Code e usar junto com o VS Code para programar com IA.", items:[
+    {k:"vd", n:"Claude Code 2026: o jeito mais simples de instalar e configurar", s:"Instala VS Code, Node.js, Git e Claude Code", u:V("7Eu4aCC7fys")},
+    {k:"vd", n:"Como usar o Claude Code no VS Code (guia completo)", s:"Passo a passo de instalação e uso", u:V("UR0qIBRcmpw")},
+    {k:"vd", n:"Como usar Claude Code no VSCode · guia fácil 2026", s:"Integração com o Visual Studio Code", u:V("ClD5ou5sMes")},
+    {k:"vd", n:"Claude Code Tutorial Completo: do zero ao primeiro projeto", s:"Sem precisar saber terminal", u:V("Vo5ePeM3C3U")},
+    {k:"vd", n:"Curso completo de Claude Code (tutorial para iniciantes)", s:"Visão geral da ferramenta", u:V("9-ji0LfHaVI")}
+  ]},
+  {t:"Claude Code + GitHub", why:"Fazer o Claude Code criar commits, branches e subir o projeto no GitHub.", items:[
+    {k:"vd", n:"Como conectar Claude Code ao GitHub (passo a passo)", s:"O mais direto", u:V("nFnuusrQz0A")},
+    {k:"vd", n:"Como eu conectei o GitHub com o Claude Code (setup completo)", s:"Commits, branches e repositórios", u:V("kjMmys0horo")},
+    {k:"vd", n:"Claude Code #10: conectando Claude ao GitHub", s:"Parte de uma série", u:V("gKsK4Fi-1P4")}
+  ]},
+  {t:"Lovable + Claude", why:"Criar sites e apps descrevendo o que quer, e combinar com o Claude.", items:[
+    {k:"vd", n:"Aprenda a criar sites com IA usando o Lovable", s:"Introdução à ferramenta", u:V("i5Z9RKAB384")},
+    {k:"vd", n:"Crie um site com inteligência artificial: Claude + Lovable", s:"Texto, design e código com IA", u:V("-YKv8rCQluM")},
+    {k:"vd", n:"Crie um site com IA usando Lovable (tutorial completo)", s:"Site profissional e como vender", u:V("8yTJIomZK_k")}
+  ]},
+  {t:"Projetos: sites e sistemas com Claude Code", why:"Juntar tudo e construir de verdade, do simples ao avançado.", items:[
+    {k:"vd", n:"Como criar um site com Claude Code do zero em 2026", s:"Sem saber programar", u:V("XrspaRwz8CE")},
+    {k:"vd", n:"Como usar o Claude Code passo a passo e criar um app", s:"Do site para o sistema", u:V("lqQPNehxnJY")},
+    {k:"vd", n:"Criando um site de R$ 5.000 com Claude Code", s:"Site cinematográfico até a publicação", u:V("XG7ldFCRq70")},
+    {k:"vd", n:"Claude Code com animação avançada e modelo 3D", s:"Live · nível avançado", u:V("Q7TaXPoxUj4")}
+  ]}
+];
+
+const KEY = "trilha-dev-v1";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { done = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {} };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const track = document.getElementById("track");
+let total = 0;
+track.innerHTML = MODS.map((m, mi) => {
+  const lis = m.items.map((it, ii) => {
+    total++;
+    const id = "c" + mi + "-" + ii;
+    return `<li data-id="${id}"><input type="checkbox" id="${id}" aria-label="Marcar como assistido: ${esc(it.n)}">
+      <div class="it"><a href="${it.u}" target="_blank" rel="noopener">${esc(it.n)}</a><small>${esc(it.s)}</small></div>
+      <span class="tag ${it.k === "pl" ? "pl" : "vd"}">${it.k === "pl" ? "playlist" : "vídeo"}</span></li>`;
+  }).join("");
+  return `<section class="mod" data-m="${mi}"><div class="num">${String(mi + 1).padStart(2, "0")}</div>
+    <div class="mod-body"><h2>${esc(m.t)}</h2><p class="why">${esc(m.why)}</p><ul class="items">${lis}</ul></div></section>`;
+}).join("");
+
+function render() {
+  let n = 0;
+  track.querySelectorAll("li").forEach(li => {
+    const on = !!done[li.dataset.id];
+    li.querySelector("input").checked = on;
+    li.classList.toggle("checked", on);
+    if (on) n++;
+  });
+  track.querySelectorAll("section.mod").forEach(s => {
+    const boxes = s.querySelectorAll("input");
+    s.classList.toggle("done", [...boxes].every(b => b.checked));
+  });
+  document.getElementById("pcount").textContent = n + " de " + total;
+  document.getElementById("pbar").style.width = (total ? n / total * 100 : 0) + "%";
+}
+track.addEventListener("change", e => {
+  if (e.target.type !== "checkbox") return;
+  const id = e.target.closest("li").dataset.id;
+  if (e.target.checked) done[id] = 1; else delete done[id];
+  save(); render();
+});
+document.getElementById("reset").addEventListener("click", () => { done = {}; save(); render(); });
+render();
+</script>
+</body>
+</html>
